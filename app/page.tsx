@@ -43,8 +43,8 @@ const APP_CONFIG = {
   // Stripe / Gumroad の決済URL
   checkoutUrl:
     process.env.NEXT_PUBLIC_CHECKOUT_URL ||
-    "https://buy.stripe.com/8x29AUbQt06xeWsb1Ebo402",
-  priceUsd: "$19",
+    "https://buy.stripe.com/00waEYbQt1aB8y48Twbo43R",
+  priceUsd: "¥2,980",
   priceJpy: "約2,900円",
   pricingNote: "買い切り / ライフタイムアクセス（月額料金なし）",
 
@@ -244,7 +244,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-rose-600/20 hover:from-rose-500 hover:to-rose-600 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
             >
-              <span>買い切り$19で手に入れる</span>
+              <span>買い切り¥2,980で手に入れる</span>
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -682,7 +682,7 @@ export default function Home() {
         onClose={() => setLegalModalTab(null)}
         initialTab={legalModalTab || "legal"}
         toolName="MerEx AI"
-        priceText="買い切り $19"
+        priceText="買い切り ¥2,980"
         customDisclaimer="本サービスは、商品情報の抽出・出品テキスト生成を支援するツールであり、実際の売上・利益やプラットフォーム上の審査通過を保証するものではありません。"
       />
 
