@@ -11,7 +11,7 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
-  title: "MerEx AI (メルエクス) - AliExpressからメルカリ出品文を一瞬で自動生成",
+  title: "Merex AI｜海外商品から売れるメルカリ文を10秒で。",
   description:
     "AliExpress等の海外商品情報から、メルカリ・メルカリShopsで『検索に引っかかり売れる』40字タイトルとトラブル防止付き説明文を1クリックで自動生成。",
   openGraph: {

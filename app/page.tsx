@@ -19,12 +19,8 @@ import {
   TrendingUp,
   Smartphone,
   ShieldCheck,
-  ChevronRight,
-  HelpCircle,
-  Layers,
 } from "lucide-react";
 import { toast } from "sonner";
-import { DemoPreview } from "@/components/demo-preview";
 import { BackToTop } from "@/components/back-to-top";
 
 import { LegalModal, LegalTab } from "@/components/legal-modal";
@@ -216,36 +212,38 @@ export default function Home() {
     <div className="ambient-bg min-h-screen text-slate-900 flex flex-col">
       {/* 1. ナビゲーションヘッダー */}
       <header className="sticky top-0 z-50 border-b-2 border-slate-200/80 bg-white/85 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-400 flex items-center justify-center shadow-md shadow-rose-500/20">
-              <ShoppingBag className="h-6 w-6 text-white" />
+        <div className="max-w-6xl mx-auto px-4 min-h-20 py-2 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-2xl bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-400 flex items-center justify-center shadow-md shadow-rose-500/20 shrink-0">
+              <ShoppingBag className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
             </div>
-            <div>
-              <span className="font-black text-xl tracking-tight text-slate-900 flex items-center gap-2">
-                {APP_CONFIG.name}
-                <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-600 border border-rose-200">
-                  v1.0
-                </span>
-              </span>
+            <div className="min-w-0">
+              <span className="font-black text-base sm:text-xl tracking-tight text-slate-900 flex items-center gap-1.5 sm:gap-2 truncate">Merex AI</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <a
               href="#pricing"
-              className="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors"
+              className="hidden sm:inline-block text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap"
             >
               料金プラン
             </a>
+            <Link
+              href="/pro"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:border-rose-500 hover:text-rose-600 transition-colors whitespace-nowrap"
+            >
+              <Lock className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+              <span>Pro版ログイン</span>
+            </Link>
             <a
               href={APP_CONFIG.checkoutUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-rose-600/20 hover:from-rose-500 hover:to-rose-600 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-rose-600/20 hover:from-rose-500 hover:to-rose-600 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
               <span>買い切り¥2,980で手に入れる</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="hidden sm:block h-4 w-4 shrink-0" />
             </a>
           </div>
         </div>
@@ -265,33 +263,10 @@ export default function Home() {
           </div>
 
           {/* メインタイトル */}
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 leading-[1.15] mb-6 text-balance">
-            AliExpressの海外商品から
-            <br />
-            <span className="bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 bg-clip-text text-transparent">
-              「売れるメルカリ出品文」
-            </span>
-            を10秒で自動生成
-          </h1>
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 leading-[1.15] mb-6 text-balance">海外商品から売れるメルカリ文を10秒で。</h1>
 
           {/* サブタイトル */}
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto font-medium text-balance">
-            {APP_CONFIG.subtitle}
-          </p>
-        </section>
-
-        {/* 3. ファーストビュー直下：動的デモプレビュー（操作シミュレーター） */}
-        <section className="w-full max-w-4xl mb-16">
-          <div className="mb-3 flex items-center justify-between px-2">
-            <span className="text-sm font-bold text-slate-700 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-rose-600" />
-              自動操作シミュレーター（ツールの挙動をプレビュー）
-            </span>
-            <span className="text-xs font-semibold text-slate-500">
-              実際の入力は下記フォームからお試しいただけます ↓
-            </span>
-          </div>
-          <DemoPreview />
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto font-medium text-balance">AliExpressの商品情報を入力するだけで、検索SEOに強いタイトルとクレーム防止付き出品文を生成します。</p>
         </section>
 
         {/* 4. コア機能：ユーザー対話型出品文ジェネレータ */}
@@ -672,6 +647,9 @@ export default function Home() {
             >
               お問い合わせ
             </a>
+            <Link href="/pro" className="hover:text-rose-600 transition-colors">
+              プロ版認証
+            </Link>
           </div>
         </div>
       </footer>

@@ -31,7 +31,7 @@ import { BackToTop } from "@/components/back-to-top";
  * 🔑 プロ版 共通パスワード & ストレージキー
  * =================================================================
  */
-const PRO_PASSWORD = "merex_vip_94k2r";
+const PRO_PASSWORD = "merex_vip_7788";
 const STORAGE_KEY = "merex_pro_authenticated_v2";
 
 // プロ版専用：追加プリセット（人気カテゴリ別）
