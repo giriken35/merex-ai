@@ -456,7 +456,7 @@ export function ProClient({
                   rows={2}
                   value={sourceTitle}
                   onChange={(e) => setSourceTitle(e.target.value)}
-                  placeholder="例: 3 in 1 Fast Wireless Charger Stand Foldable Magnetic Dock Station for iPhone"
+                  placeholder="英語商品名やスペック、またはAliExpress商品URLを貼り付けてください"
                   className="w-full rounded-2xl border-2 border-slate-200 bg-slate-50/50 p-4 text-base text-slate-900 placeholder-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200 transition-all"
                 />
               </div>

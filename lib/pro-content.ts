@@ -73,43 +73,43 @@ export interface ProGenerateResult {
 
 export const PRO_PRESETS: ProPreset[] = [
   {
-    id: "charger-3in1",
-    name: "3in1 ワイヤレス充電器 (MagSafe対応急速スタンド)",
+    id: "charger-gan",
+    name: "65W GaN 3ポート急速充電器 (折りたたみプラグ・PD対応)",
     sourceTitle:
-      "3 in 1 Fast Wireless Charger Stand Foldable Magnetic Dock Station for iPhone 15 14 13 Pro Max Apple Watch AirPods",
-    colorSize: "ブラック / Type-C急速充電ケーブル付き",
+      "65W GaN USB-C Wall Charger 3-Port Fast PD Adapter Foldable Plug for MacBook Laptop Tablet Smartphone",
+    colorSize: "マットブラック / USB-C×2・USB-A×1・折りたたみ式",
     highlights:
-      "最大15W急速充電対応、コンパクトに折りたためて旅行や出張に便利、iPhone・Apple Watch・イヤホンを3台同時充電、デスク配線すっきり",
+      "次世代GaN採用で超小型軽量、ノートPCとスマホを3台同時急速充電、折りたたみプラグで出張や旅行ポーチにすっきり収納、過電流保護設計",
     tone: "ガジェット・スペック重視",
-    costCny: 42,
+    costCny: 46,
     shippingJpy: 210,
     category: "スマホ・タブレット・パソコン > スマートフォン・携帯電話 > スマホアクセサリー",
   },
   {
-    id: "vase-wave",
-    name: "北欧風ウェーブ アクリルフラワーベース (韓国インテリア花瓶)",
+    id: "lamp-mushroom",
+    name: "韓国風 充電式テーブルランプ (コードレス3段階調光・間接照明)",
     sourceTitle:
-      "Modern Acrylic Wave Flower Vase Nordic Style Tabletop Decorative Floral Container Aesthetic Room Decor",
-    colorSize: "クリアオーロラ / 約20cm × 15cm",
+      "Cordless Touch Table Lamp Mushroom Bedside Night Light 3-Color Dimming Minimalist Cafe Desk Decor",
+    colorSize: "ミルキーホワイト / 高さ約22cm・USB充電式",
     highlights:
-      "光の角度で虹色に変化、割れにくい耐衝撃アクリル素材、韓国インテリアやカフェ風雑貨としてSNSで人気、生花もドライフラワーも両対応",
+      "タッチセンサーで電球色・温白色・昼白色の3段階調光、コードレス設計でベッドサイドやカフェ風デスクに自在配置、SNS映えする韓国インテリア照明",
     tone: "レディース・大人可愛い",
-    costCny: 26,
+    costCny: 34,
     shippingJpy: 450,
-    category: "家具・インテリア > インテリア小物 > 花瓶・フラワースタンド",
+    category: "家具・インテリア > ライト・照明 > テーブルライト・デスクライト",
   },
   {
-    id: "bag-shoulder",
-    name: "本革調 2WAYスマホショルダーストラップ付きポーチ",
+    id: "pouch-travel",
+    name: "大容量 180度ガバッと開くトラベル化粧ポーチ (撥水・仕切り付)",
     sourceTitle:
-      "PU Leather Crossbody Phone Bag for Women Mini Shoulder Purse Card Holder Wallet with Adjustable Strap",
-    colorSize: "上品グレージュ / 約18cm × 11cm",
+      "Large Capacity Wide Open Cosmetic Travel Organizer Bag Waterproof Soft Vegan Makeup Pouch with Dividers",
+    colorSize: "くすみクリームベージュ / 約23cm × 12cm × 12cm",
     highlights:
-      "お札・小銭・カード・鍵をスマート収納、超軽量設計で肩が痛くなりにくい、撥水PUレザーで汚れに強い、ちょっとしたお出かけや旅行サブバッグに最適",
+      "180度フルオープンで中身が一目瞭然、化粧水ボトルも立てて入る大容量設計、汚れをサッと拭ける撥水フェイクレザー、旅行やジム用ポーチに大活躍",
     tone: "レディース・大人可愛い",
-    costCny: 31,
+    costCny: 28,
     shippingJpy: 210,
-    category: "ファッション > レディース > バッグ > ショルダーバッグ",
+    category: "ファッション > レディース > バッグ > ポーチ",
   },
   {
     id: "tracker-gps",
@@ -269,9 +269,9 @@ export function generateProListing(input: ProGenerateInput): ProGenerateResult {
 
   const rawText = `${sourceTitle} ${highlights} ${colorSize}`;
   const isTracker = /Tracker|GPS|紛失|トラッカー|Key Finder/i.test(rawText);
-  const isPhone = /iPhone|Phone|Watch|充電|AirPods|MagSafe/i.test(rawText);
-  const isVase = /Vase|花瓶|インテリア|Nordic|アクリル|フラワーベース/i.test(rawText);
-  const isBag = /Bag|財布|ポーチ|ショルダー|Leather|Purse/i.test(rawText);
+  const isPhone = /iPhone|Phone|Watch|充電|AirPods|MagSafe|GaN|Charger|PD/i.test(rawText);
+  const isVase = /Vase|花瓶|インテリア|Nordic|アクリル|フラワーベース|Lamp|ランプ|照明/i.test(rawText);
+  const isBag = /Bag|財布|ポーチ|ショルダー|Leather|Purse|Cosmetic|Makeup|化粧/i.test(rawText);
   const isLantern = /Lantern|ランタン|Camp|キャンプ|アウトドア|Tent/i.test(rawText);
   const isPet = /Pet|Dog|Cat|ペット|ブラシ|猫|犬|抜け毛/i.test(rawText);
 
