@@ -34,6 +34,9 @@ export function LegalModal({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="法的表記・利用規約"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >

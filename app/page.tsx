@@ -41,7 +41,7 @@ const APP_CONFIG = {
     process.env.NEXT_PUBLIC_CHECKOUT_URL ||
     "https://buy.stripe.com/00waEYbQt1aB8y48Twbo43R",
   priceUsd: "¥2,980",
-  priceJpy: "約2,900円",
+  priceJpy: "税込",
   pricingNote: "買い切り / ライフタイムアクセス（月額料金なし）",
 
   benefits: [
@@ -171,14 +171,31 @@ export default function Home() {
         tagList = `#インポート雑貨 #海外セレクト #トレンドアイテム #新品未使用 #即購入OK #送料無料`;
       }
 
-      mainDesc = `ご覧いただきありがとうございます！\n即購入大歓迎・深夜無言購入もOKです✨\n【新品未使用・送料無料・安心の匿名配送】\n\n━━━━━━━━━━━━━━━━━━━━\n★おすすめポイント\n━━━━━━━━━━━━━━━━━━━━\n${
+      let toneOpening =
+        "ご覧いただきありがとうございます！\n即購入大歓迎・深夜無言購入もOKです✨\n【新品未使用・送料無料・安心の匿名配送】";
+      let toneTag = "#新品未使用 #即購入OK #送料無料";
+      if (targetVibe === "レディース・大人可愛い") {
+        toneOpening =
+          "ご覧いただきありがとうございます🌷\n毎日のコーデやお部屋時間が楽しくなるアイテムを出品しています✨\n即購入大歓迎・深夜のご購入もOKです♡";
+        toneTag = "#大人可愛い #高見え #トレンド雑貨";
+      } else if (targetVibe === "ガジェット・スペック重視") {
+        toneOpening =
+          "ご覧いただきありがとうございます。\n実用性・機能性を重視して選定した検品済みアイテムを出品しております。\n【新品・未使用・送料無料・匿名配送】コメント不要で即購入可能です。";
+        toneTag = "#効率化グッズ #デスク環境 #ガジェット好き";
+      } else if (targetVibe === "即決促し・スピード重視") {
+        toneOpening =
+          "＼ 数量限定・早い者勝ち！ ／\nご覧いただきありがとうございます✨\n人気商品のため在庫限りです。コメント不要・即購入いただいた方を最優先でお取引いたします！";
+        toneTag = "#早い者勝ち #在庫限り #スピード発送";
+      }
+
+      mainDesc = `${toneOpening}\n\n━━━━━━━━━━━━━━━━━━━━\n★おすすめポイント\n━━━━━━━━━━━━━━━━━━━━\n${
         highlights
           ? highlights
               .split("、")
               .map((h) => `・${h.trim()}`)
               .join("\n")
           : "・無駄を省いたシンプルかつ高機能なデザイン\n・日常使いはもちろん、プレゼントにも大変喜ばれます\n・コンパクトで持ち運びもラクラク"
-      }\n\n${specList}\n\n━━━━━━━━━━━━━━━━━━━━\n★ご購入前の確認事項（安心のお取引のために）\n━━━━━━━━━━━━━━━━━━━━\n※こちらはノーブランドの海外インポート製品です。\n日本の品質基準とは異なり、製造段階での小さなスレ、微細な傷、糸のほつれ等がある場合がございます。あらかじめご了承ください。\n※万が一、初期不良等の明らかな欠陥がございましたら、必ず【受取評価前】にご連絡ください。誠心誠意対応させていただきます。\n※撮影時の光の加減やモニター環境により、実際の色味と多少異なって見える場合がございます。\n\n━━━━━━━━━━━━━━━━━━━━\n${tagList}`;
+      }\n\n${specList}\n\n━━━━━━━━━━━━━━━━━━━━\n★ご購入前の確認事項（安心のお取引のために）\n━━━━━━━━━━━━━━━━━━━━\n※こちらはノーブランドの海外インポート製品です。\n日本の品質基準とは異なり、製造段階での小さなスレ、微細な傷、糸のほつれ等がある場合がございます。あらかじめご了承ください。\n※万が一、初期不良等の明らかな欠陥がございましたら、必ず【受取評価前】にご連絡ください。誠心誠意対応させていただきます。\n※撮影時の光の加減やモニター環境により、実際の色味と多少異なって見える場合がございます。\n\n━━━━━━━━━━━━━━━━━━━━\n${tagList} ${toneTag}`;
 
       if (genTitle.length > 40) {
         genTitle = genTitle.slice(0, 40);
@@ -218,7 +235,7 @@ export default function Home() {
               <ShoppingBag className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
             </div>
             <div className="min-w-0">
-              <span className="font-black text-base sm:text-xl tracking-tight text-slate-900 flex items-center gap-1.5 sm:gap-2 truncate">Merex AI</span>
+              <span className="font-black text-base sm:text-xl tracking-tight text-slate-900 flex items-center gap-1.5 sm:gap-2 truncate">MerEx AI</span>
             </div>
           </div>
 
@@ -234,7 +251,7 @@ export default function Home() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:border-rose-500 hover:text-rose-600 transition-colors whitespace-nowrap"
             >
               <Lock className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-              <span>Pro版ログイン</span>
+              <span>Pro版</span><span className="hidden sm:inline">ログイン</span>
             </Link>
             <a
               href={APP_CONFIG.checkoutUrl}
@@ -242,7 +259,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-rose-600/20 hover:from-rose-500 hover:to-rose-600 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap"
             >
-              <span>買い切り¥2,980で手に入れる</span>
+              <span className="sm:hidden">¥2,980で購入</span><span className="hidden sm:inline">買い切り¥2,980で手に入れる</span>
               <ArrowRight className="hidden sm:block h-4 w-4 shrink-0" />
             </a>
           </div>
